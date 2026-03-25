@@ -1,4 +1,12 @@
+/**
+ * Пользовательский контейнер для хранения целых чисел.
+ * Реализован на основе односвязного списка.
+ */
 public class Container {
+
+    /**
+     * Внутренний вспомогательный класс, представляющий узел списка.
+     */
     private static class Node {
         int value;
         Node next;
@@ -11,7 +19,10 @@ public class Container {
     private Node head;
     private int size;
 
-    //Добавляет элемент в конец
+    /**
+     * Добавляет элемент в конец
+     * @param value число для добавления
+     */
     public void add(int value) {
         if (head == null) {
             head = new Node(value);
@@ -25,7 +36,12 @@ public class Container {
         size++;
     }
 
-    //Возвращает значение по индексу
+    /**
+     * Возвращает значение по индексу
+     * @param index позиция в списке
+     * @return значение числа
+     * @throws IndexOutOfBoundsException если индекс неверный
+     */
     public int get(int index) {
         if (index < 0 || index >= size) throw new IndexOutOfBoundsException();
         Node current = head;
@@ -35,7 +51,10 @@ public class Container {
         return current.value;
     }
 
-    //Удаляет элемент по индексу
+    /**
+     * Удаляет элемент по индексу
+     * @param index позиция удаляемого элемента
+     */
     public void remove(int index) {
         if (index < 0 || index >= size) throw new IndexOutOfBoundsException();
 
@@ -51,6 +70,9 @@ public class Container {
         size--;
     }
 
+    /**
+     * Возвращает текущий размер контейнера
+     */
     public int size() {
         return size;
     }
